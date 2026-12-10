@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="736" height="400" viewBox="0 0 736 400" fill="none" stroke="#242424" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M70 366h596"/>
+  <!-- founder, talking -->
+  <circle cx="216" cy="188" r="30" fill="#fff"/><path d="M226 184v1M208 184v1M210 199c5 5 12 5 17 0"/>
+  <path d="M216 218v78l-24 70M216 296l24 70M216 238l46 22 28-24M216 238l-34 30 12 32"/>
+  <!-- student, taking notes -->
+  <circle cx="520" cy="194" r="30" fill="#fff"/><path d="M510 190v1M528 190v1M510 205c5 4 10 4 14 1"/>
+  <path d="M520 224v74l-24 68M520 298l24 68M520 244l-30 30h-24M520 244l30 28-40 12"/>
+  <path d="m436 254 34-4 6 34-34 5z" fill="#cfe8dc"/><path d="m446 264 16-2M448 273l12-1.500" stroke="#12805c" stroke-width="3"/>
+  <!-- speech bubble: code is no longer the problem, trust is -->
+  <path d="M262 34h216a14 14 0 0 1 14 14v76a14 14 0 0 1-14 14H300l-34 24 6-24h-10a14 14 0 0 1-14-14V48a14 14 0 0 1 14-14z" fill="#fff"/>
+  <path d="m296 66-20 20 20 20M340 66l20 20-20 20M280 118l76-64" stroke="#666"/>
+  <path d="M424 54c10 8 20 11 32 11 0 28-8 46-32 56-24-10-32-28-32-56 12 0 22-3 32-11z" fill="#cfe8dc" stroke="#12805c"/><path d="m410 86 11 11 18-21" stroke="#12805c"/>
+  <g fill="#f6c453"><ellipse cx="620" cy="354" rx="28" ry="9"/><ellipse cx="620" cy="342" rx="28" ry="9"/><ellipse cx="620" cy="330" rx="28" ry="9"/></g>
+</svg>

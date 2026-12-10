@@ -1,0 +1,14 @@
+---
+// A section of the Misc. page: drawing on the left, title and content on the right.
+interface Props { title: string; art: ImageMetadata }
+const { title, art } = Astro.props;
+---
+<section>
+  <div class="container with-art">
+    <img class="art" src={art.src} width="108" height="108" alt="" />
+    <div>
+      <h2 class="section-label">{title}</h2>
+      <slot />
+    </div>
+  </div>
+</section>

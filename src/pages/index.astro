@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import Events from '../components/Events.astro';
+import Org from '../components/Org.astro';
+import { emailUrl } from '../data/site';
+---
+<Base description="Computer science student in Benin, working on AI agents, automation and machine learning.">
+  <section>
+    <div class="container flow">
+      <h2 class="section-label" id="about">About</h2>
+      <p>I'm a final-year computer science student at the <Org logo="uac.png" href="https://www.uac.bj/" name="University of Abomey-Calavi" /> in Benin, specializing in AI and machine learning.</p>
+      <p>From May to August 2026, I was an AI developer intern at <Org logo="waouh-monde.png" href="https://www.waouhmonde.com/" name="WAOUH MONDE" /> in Cotonou. I built customer-service agents with n8n and WhatsApp, <a href="/blog/osint-agent-n8n/">an agent that finds and ranks public requests for proposals</a>, and a Next.js app for rating telephone advisors. The summer before, I interned at <Org logo="homintec.png" href="https://homintec.com/" name="HOMINTEC Engineering Services" />, where I made a text summarizer and a system that turns audio into generated images.</p>
+      <p>What I'm up to now:</p>
+      <ul>
+        <li>I'm teaching myself quantum computing, software engineering and finance.</li>
+        <li>I'm exploring research on autonomous, self-learning AI.</li>
+        <li>I'm learning how fintech and financial inclusion are developing in Africa.</li>
+      </ul>
+      <p>I want to become a forward deployed engineer and build AI that is useful in Africa. I'm looking for an internship in AI engineering or research. If you have one in mind, <a href={emailUrl} target="_blank" rel="noopener" aria-label="write to me (opens Gmail)">write to me</a>.</p>
+    </div>
+  </section>
+  <section>
+    <div class="container">
+      <h2 class="section-label" id="events">Events</h2>
+      <Events />
+    </div>
+  </section>
+</Base>

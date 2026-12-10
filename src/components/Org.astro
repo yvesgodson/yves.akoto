@@ -1,0 +1,10 @@
+---
+// An organisation named in the text: its logo, then a link. Logos are in src/assets/logos/.
+import { Image } from 'astro:assets';
+
+const logos = import.meta.glob<{ default: ImageMetadata }>('../assets/logos/*', { eager: true });
+interface Props { logo: string; href: string; name: string }
+const { logo, href, name } = Astro.props;
+const [first, ...rest] = name.split(' ');
+---
+<a href={href}><span class="nowrap"><Image class="logo" src={logos[`../assets/logos/${logo}`].default} alt="" width={64} height={64} loading="eager" />{first}</span>{rest.length > 0 && ' ' + rest.join(' ')}</a>

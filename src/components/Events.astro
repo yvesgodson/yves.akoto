@@ -1,0 +1,27 @@
+---
+// Each event is a radio button; CSS shows the details of the checked one. No script.
+import { Image } from 'astro:assets';
+import { getCollection, render } from 'astro:content';
+import { formatMonth } from '../data/site';
+
+const entries = (await getCollection('events')).sort((a, b) => +b.data.date - +a.data.date);
+const events = await Promise.all(entries.map(async (e) => ({ ...e.data, Content: (await render(e)).Content })));
+---
+<div class="events" role="radiogroup" aria-labelledby="events">
+  <ul>
+    {events.map(({ title, date, tag, image, imageAlt, isLogo, Content }, i) => (
+      <li>
+        <label class="event">
+          <input type="radio" name="event" checked={i === 0} />
+          <time datetime={date.toISOString().slice(0, 7)}>{formatMonth(date)}</time>
+          <span class={`tag tag-${tag.toLowerCase()}`}>{tag}</span>
+          <span class="title">{title}</span>
+        </label>
+        <div class="event-details flow">
+          {image && <Image class={isLogo ? 'wordmark' : 'photo'} src={image} alt={imageAlt} width={Math.min(image.width, 832)} />}
+          <Content />
+        </div>
+      </li>
+    ))}
+  </ul>
+</div>

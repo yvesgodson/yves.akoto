@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="736" height="400" viewBox="0 0 736 400" fill="none" stroke="#242424" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M70 366h596"/>
+  <!-- laptop with the online class -->
+  <rect x="198" y="64" width="340" height="256" rx="14" fill="#fff"/><path d="M198 320h340l36 46H162z" fill="#fff"/><path d="M332 344h72"/>
+  <path d="M368 64v256M198 192h340"/>
+  <!-- participants -->
+  <circle cx="283" cy="114" r="24"/><path d="M275 111v1M291 111v1M276 122c4 4 10 4 14 0M243 190c4-28 18-40 40-40s36 12 40 40"/>
+  <circle cx="283" cy="242" r="24"/><path d="M275 239v1M291 239v1M276 250c4 4 10 4 14 0M243 318c4-28 18-40 40-40s36 12 40 40"/>
+  <circle cx="453" cy="242" r="24"/><path d="M445 239v1M461 239v1M446 250c4 4 10 4 14 0M413 318c4-28 18-40 40-40s36 12 40 40"/>
+  <!-- chart -->
+  <g fill="#cfe8dc" stroke="#12805c"><path d="M400 170v-24h22v24zM442 170v-44h22v44zM484 170V98h22v72z"/><path d="m402 122 40-26 40-18" fill="none"/></g>
+  <!-- winter -->
+  <g stroke="#666"><path d="M112 92v52M89.500 105l45 26M89.500 131l45-26M626 152v52M603.500 165l45 26M603.500 191l45-26M600 62v28M588 69l24 14M588 83l24-14M134 216v28M122 223l24 14M122 237l24-14"/></g>
+  <g fill="#f6c453"><ellipse cx="630" cy="354" rx="28" ry="9"/><ellipse cx="630" cy="342" rx="28" ry="9"/><ellipse cx="630" cy="330" rx="28" ry="9"/></g>
+</svg>

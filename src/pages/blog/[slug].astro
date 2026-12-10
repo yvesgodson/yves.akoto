@@ -1,0 +1,30 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PostMeta from '../../components/PostMeta.astro';
+
+export async function getStaticPaths() {
+  return (await getCollection('posts')).map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+const { post } = Astro.props;
+const { title, summary, date, image, imageAlt } = post.data;
+const { Content } = await render(post);
+---
+<Base title={title} description={summary} type="article" image={image && image.format !== 'svg' ? image.src : undefined}>
+  <article class="post">
+    <header>
+      <div class="container">
+        <h1>{title}</h1>
+        <PostMeta date={date} body={post.body} />
+      </div>
+    </header>
+    <div>
+      <div class="container flow">
+        {image && <Image src={image} alt={imageAlt} width={Math.min(image.width, 1472)} loading="eager" />}
+        <Content />
+        <p class="back"><a href="/blog/">← Blog</a></p>
+      </div>
+    </div>
+  </article>
+</Base>

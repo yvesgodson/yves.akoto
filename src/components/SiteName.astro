@@ -1,0 +1,50 @@
+---
+import { name } from '../data/site';
+const Tag = Astro.url.pathname === '/' ? 'h1' : 'p';
+---
+<Tag class="site-name"><button type="button" title="Change the font">{name}</button></Tag>
+
+<script>
+  // Each click on the name shows the next font, then comes back to Outfit.
+  // file in public/fonts/name/, size relative to Outfit, capitals or not.
+  const fonts: [file: string, size: number, capitals?: boolean][] = [
+    ['great-vibes', 0.95],
+    ['homemade-apple', 0.94],
+    ['playwrite-au-sa', 0.93],
+    ['jacquarda-bastarda-9', 0.95],
+    ['kaushan-script', 1.2],
+    ['yellowtail', 1.25],
+    ['shadows-into-light', 1.4],
+    ['zeyada', 1.45],
+    ['mogra', 1.1, true],
+    ['jacquard-24', 1.2],
+    ['dancing-script', 1.25],
+    ['oswald', 1.15, true],
+    ['bitcount-grid-double', 1, true],
+    ['exo', 1, true],
+  ];
+  const button = document.querySelector<HTMLButtonElement>('.site-name button')!;
+  let current = -1;
+
+  async function show(index: number) {
+    current = index;
+    const font = fonts[index];
+    if (!font) return button.removeAttribute('style');
+    const [file, size, capitals] = font;
+    try {
+      // The weight range stops the browser from adding its own bold.
+      const face = await new FontFace(file, `url(/fonts/name/${file}.woff2)`, { weight: '100 900' }).load();
+      if (current !== index) return; // clicked again while loading
+      document.fonts.add(face);
+      button.style.cssText = `font-family: "${file}"; font-size: ${size}em; letter-spacing: 0; text-transform: ${capitals ? 'uppercase' : 'none'}`;
+    } catch { /* font unavailable: keep the one on screen */ }
+  }
+
+  button.addEventListener('click', () => {
+    show(current + 1 < fonts.length ? current + 1 : -1);
+    try { sessionStorage.setItem('name-font', String(current)); } catch {}
+  });
+
+  // Keep the chosen font from one page to the next.
+  try { show(Number(sessionStorage.getItem('name-font') ?? -1)); } catch {}
+</script>

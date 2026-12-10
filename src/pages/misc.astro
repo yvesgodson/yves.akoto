@@ -1,0 +1,46 @@
+---
+import Base from '../layouts/Base.astro';
+import ArtSection from '../components/ArtSection.astro';
+import artProjects from '../assets/images/art-projects.svg';
+import artLinks from '../assets/images/art-links.svg';
+import artCertificates from '../assets/images/art-certificates.svg';
+import artQuotes from '../assets/images/art-quotes.svg';
+import { certificates, favoriteLinks, projects, quotes } from '../data/misc';
+
+const images = import.meta.glob<{ default: ImageMetadata }>('../assets/certs/*', { eager: true });
+const logos = import.meta.glob<{ default: ImageMetadata }>('../assets/logos/*', { eager: true });
+---
+<Base title="Misc." description="Projects and certificates of Yves AKOTO.">
+  <h1 class="visually-hidden">Misc.</h1>
+  <ArtSection title="Projects" art={artProjects}>
+    <ul>
+      {projects.map(({ name, year, text, links = [] }) => (
+        <li><strong>{name}</strong> ({year}). {text}{links.length > 0 && <Fragment> [{links.map((l, i) => <Fragment>{i > 0 && ', '}<a href={l.href}>{l.label}</a></Fragment>)}]</Fragment>}</li>
+      ))}
+    </ul>
+  </ArtSection>
+  {favoriteLinks.length > 0 && (
+    <ArtSection title="Favorite links" art={artLinks}>
+      <ul class="link-grid">
+        {favoriteLinks.map(({ name, href, why }) => <li><a href={href}>{name}</a>{why && <p>{why}</p>}</li>)}
+      </ul>
+    </ArtSection>
+  )}
+  <ArtSection title="Certificates" art={artCertificates}>
+    <ul class="certificates">
+      {certificates.map((c) => (
+        <li>
+          <span class="stack">{c.logos.map((l) => <img src={logos[`../assets/logos/${l}`].default.src} width="38" height="38" alt="" />)}</span>
+          <span><a href={images[`../assets/certs/${c.image}`].default.src}>{c.name}</a> — {c.issuer} ({c.date})</span>
+        </li>
+      ))}
+    </ul>
+  </ArtSection>
+  {quotes.length > 0 && (
+    <ArtSection title="Quotes" art={artQuotes}>
+      <div class="quotes">
+        {quotes.map(({ text, author }) => <blockquote><p>“{text}”</p><footer>— {author}</footer></blockquote>)}
+      </div>
+    </ArtSection>
+  )}
+</Base>

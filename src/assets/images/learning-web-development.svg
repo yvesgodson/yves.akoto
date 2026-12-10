@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="736" height="400" viewBox="0 0 736 400" fill="none" stroke="#242424" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <!-- twelve courses, the fifth one in progress -->
+  <path d="M268 366V266h50v100z" fill="#f6c453"/>
+  <path d="M68 366v-20h50v-20h50v-20h50v-20h50v-20h50v-20h50v-20h50v-20h50v-20h50v-20h50v-20h50v-20h50v240"/>
+  <path d="M40 366h656"/>
+  <!-- student with a laptop -->
+  <circle cx="293" cy="88" r="30" fill="#fff"/><path d="M288 84v1M306 84v1M290 99c5 5 11 5 16 0"/>
+  <path d="M293 118v78l-16 68M293 196l16 68M293 138l20 34h22M293 138l-22 32 46 14"/>
+  <path d="m362 138-10 42h-42" stroke="#12805c"/>
+  <!-- browser window -->
+  <rect x="68" y="44" width="156" height="112" rx="10" fill="#fff"/><path d="M68 72h156M84 58v.1M98 58v.1M112 58v.1"/>
+  <path d="m122 98-18 17 18 17M170 98l18 17-18 17M154 94l-16 42" stroke="#12805c"/>
+</svg>

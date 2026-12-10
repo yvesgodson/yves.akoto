@@ -1,0 +1,8 @@
+---
+import Icon from './Icon.astro';
+import { formatDay, readingTime } from '../data/site';
+
+interface Props { date: Date; body?: string }
+const { date, body } = Astro.props;
+---
+<p class="meta"><Icon name="calendar" /><time datetime={date.toISOString().slice(0, 10)}>{formatDay(date)}</time><span class="dot">·</span><Icon name="clock" />{readingTime(body)} min read</p>
