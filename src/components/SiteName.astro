@@ -1,6 +1,6 @@
 ---
-import { name } from '../data/site';
-const Tag = Astro.url.pathname === '/' ? 'h1' : 'p';
+import { name, pagePath } from '../data/site';
+const Tag = pagePath(Astro.url.pathname) === '/' ? 'h1' : 'p';
 ---
 <Tag class="site-name"><button type="button" title="Change the font">{name}</button></Tag>
 
@@ -33,7 +33,7 @@ const Tag = Astro.url.pathname === '/' ? 'h1' : 'p';
     const [file, size, capitals] = font;
     try {
       // The weight range stops the browser from adding its own bold.
-      const face = await new FontFace(file, `url(/fonts/name/${file}.woff2)`, { weight: '100 900' }).load();
+      const face = await new FontFace(file, `url(${import.meta.env.BASE_URL.replace(/\/$/, '')}/fonts/name/${file}.woff2)`, { weight: '100 900' }).load();
       if (current !== index) return; // clicked again while loading
       document.fonts.add(face);
       button.style.cssText = `font-family: "${file}"; font-size: ${size}em; letter-spacing: 0; text-transform: ${capitals ? 'uppercase' : 'none'}`;

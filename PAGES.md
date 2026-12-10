@@ -294,7 +294,7 @@ Chaque page, sauf la 404, porte aussi `og:title`, `og:description` et `og:image`
 
 Après l'ajout du portrait ou du CV, relancer `npm run dev`.
 
-Pour l'hébergement, je propose GitHub Pages, gratuit, dans un dépôt `yvesgodson.github.io`. Si tu choisis une autre adresse, change `site` dans `astro.config.mjs`.
+Le site est déployé sur GitHub Pages par `.github/workflows/astro.yml`, à chaque push sur `main`, à l'adresse https://yvesgodson.github.io/yves.akoto/. Ce sous-dossier est fixé par `base` dans `astro.config.mjs`. Tout lien interne passe donc par `url()` (`src/data/site.ts`) ; dans un fichier Markdown d'événement, écrire `blog/...` sans `/` au début. En local, le site s'ouvre à http://localhost:4321/yves.akoto/.
 
 ## Ce qu'il me faut de toi
 

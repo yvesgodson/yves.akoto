@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import PostMeta from '../../components/PostMeta.astro';
+import { url } from '../../data/site';
 
 const posts = (await getCollection('posts')).sort((a, b) => +b.data.date - +a.data.date);
 const years = [...new Set(posts.map((p) => p.data.date.getUTCFullYear()))];
@@ -17,10 +18,10 @@ const years = [...new Set(posts.map((p) => p.data.date.getUTCFullYear()))];
           <ul class="posts">
             {posts.filter((p) => p.data.date.getUTCFullYear() === year).map(({ id, data, body }) => (
               <li>
-                <h3><a href={`/blog/${id}/`}>{data.title}</a></h3>
+                <h3><a href={url(`/blog/${id}/`)}>{data.title}</a></h3>
                 <PostMeta date={data.date} body={body} />
                 <p>{data.summary}</p>
-                {data.image && <a href={`/blog/${id}/`} tabindex="-1" aria-hidden="true"><Image src={data.image} alt="" width={Math.min(data.image.width, 1024)} /></a>}
+                {data.image && <a href={url(`/blog/${id}/`)} tabindex="-1" aria-hidden="true"><Image src={data.image} alt="" width={Math.min(data.image.width, 1024)} /></a>}
               </li>
             ))}
           </ul>

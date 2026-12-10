@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import PostMeta from '../../components/PostMeta.astro';
+import { url } from '../../data/site';
 
 export async function getStaticPaths() {
   return (await getCollection('posts')).map((post) => ({ params: { slug: post.id }, props: { post } }));
@@ -23,7 +24,7 @@ const { Content } = await render(post);
       <div class="container flow">
         {image && <Image src={image} alt={imageAlt} width={Math.min(image.width, 1472)} loading="eager" />}
         <Content />
-        <p class="back"><a href="/blog/">← Blog</a></p>
+        <p class="back"><a href={url('/blog/')}>← Blog</a></p>
       </div>
     </div>
   </article>

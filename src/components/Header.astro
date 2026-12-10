@@ -2,17 +2,18 @@
 import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
 import SiteName from './SiteName.astro';
-import { contacts, hasCv, name, nav } from '../data/site';
+import { contacts, hasCv, name, nav, pagePath, url } from '../data/site';
 
 // Put your photo in src/assets/ as portrait.jpg (or .png, .webp): it replaces the initials.
 const photos = import.meta.glob<{ default: ImageMetadata }>('../assets/portrait.{jpg,jpeg,png,webp}', { eager: true });
 const photo = Object.values(photos)[0]?.default;
 
-const path = Astro.url.pathname;
+const path = pagePath(Astro.url.pathname);
 const home = path === '/';
 const current = (href: string) => {
-  if (path === href) return 'page';
-  return href !== '/' && path.startsWith(href) ? 'true' : undefined;
+  const page = pagePath(href);
+  if (path === page) return 'page';
+  return page !== '/' && path.startsWith(page) ? 'true' : undefined;
 };
 ---
 <header class:list={['site-header', { home }]}>
@@ -27,7 +28,7 @@ const current = (href: string) => {
       {contacts.map(({ label, icon, href }) => (
         <li><a href={href} aria-label={label} title={label} {...(icon === 'envelope' && { target: '_blank', rel: 'noopener' })}><Icon name={icon} /></a></li>
       ))}
-      {hasCv && <li><a class="button" href="/cv.pdf" target="_blank" rel="noopener" aria-label="CV (PDF)" title="CV (PDF)"><Icon name="file" /></a></li>}
+      {hasCv && <li><a class="button" href={url('/cv.pdf')} target="_blank" rel="noopener" aria-label="CV (PDF)" title="CV (PDF)"><Icon name="file" /></a></li>}
     </ul>
     {home && <div class="portrait">{photo
       ? <Image src={photo} width={288} height={288} fit="cover" alt={`Portrait of ${name}`} loading="eager" />

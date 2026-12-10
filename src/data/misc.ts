@@ -1,3 +1,5 @@
+import { url } from './site';
+
 type Link = { label: string; href: string };
 
 export const projects: { name: string; year: number; text: string; links?: Link[] }[] = [
@@ -16,7 +18,7 @@ export const projects: { name: string; year: number; text: string; links?: Link[
     name: 'RFP agent',
     year: 2026,
     text: 'Collects public requests for proposals, scores them with an LLM and emails the relevant ones to the team. Built with n8n at WAOUH MONDE.',
-    links: [{ label: 'Post', href: '/blog/osint-agent-n8n/' }],
+    links: [{ label: 'Post', href: url('/blog/osint-agent-n8n/') }],
   },
   {
     name: 'Audio to image',
